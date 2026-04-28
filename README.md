@@ -134,6 +134,15 @@ examples/qingxi-replica/exports/manifest.json
 The qingxi demo uses generated, fictional assets and is intended to be safe for
 public distribution.
 
+To publish the demo on a static server:
+
+```bash
+npm run build:demo
+```
+
+Upload `deploy/qingxi-demo/` as the web root. See
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## What The Demo Shows
 
 `examples/qingxi-replica` is not just a final page. It keeps the proof trail:
@@ -184,12 +193,15 @@ ui-replica-lab/
   CONTRIBUTING.md
   LICENSE
   docs/
+    DEPLOYMENT.md
     REPLICA_PROTOCOL.md
     FINAL_OUTPUT.md
     WORKBENCH.md
     images/
   prompts/
     main-prompt.md
+  scripts/
+    build-demo.mjs
   templates/
     replica-starter/
   skills/

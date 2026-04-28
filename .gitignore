@@ -21,11 +21,13 @@ examples/*
 # Generated dependency/build/tool output.
 node_modules/
 dist/
+deploy/
 .ace-tool/
 .playwright-mcp/
 .codex-demo-logs/
 **/node_modules/
 **/dist/
+**/deploy/
 **/.ace-tool/
 **/.playwright-mcp/
 **/.codex-demo-logs/

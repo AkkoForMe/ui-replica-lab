@@ -127,6 +127,15 @@ examples/qingxi-replica/exports/manifest.json
 
 qingxi 示例使用生成的虚构资产，可以作为公开 demo 发布。
 
+如果要把 demo 发布到静态服务器：
+
+```bash
+npm run build:demo
+```
+
+把 `deploy/qingxi-demo/` 作为站点根目录上传即可。详见
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+
 ## 这个 Demo 证明了什么
 
 `examples/qingxi-replica` 不只是最终页面，它保留了完整证据链：
@@ -175,12 +184,15 @@ ui-replica-lab/
   CONTRIBUTING.md
   LICENSE
   docs/
+    DEPLOYMENT.md
     REPLICA_PROTOCOL.md
     FINAL_OUTPUT.md
     WORKBENCH.md
     images/
   prompts/
     main-prompt.md
+  scripts/
+    build-demo.mjs
   templates/
     replica-starter/
   skills/
