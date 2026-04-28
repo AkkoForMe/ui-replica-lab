@@ -1,0 +1,12 @@
+{
+  "schema": "ui-replica-lab.final.v1",
+  "projectName": "replica-starter",
+  "status": "not-exported",
+  "sourceImage": "public/images/original.png",
+  "editableDefaults": "src/data/elements.js",
+  "workbenchUrl": "http://127.0.0.1:5173/",
+  "compareFile": "compare.html",
+  "finalFile": "exports/final.html",
+  "stageFiles": [],
+  "assets": []
+}

@@ -1,0 +1,35 @@
+# Local/private replica experiments.
+projects/*
+!projects/.gitkeep
+
+# Keep only explicitly public examples in git.
+examples/*
+!examples/qingxi-replica/
+!examples/qingxi-replica/**
+
+# Local reference screenshots and generated cutouts can contain private or copyrighted material.
+# Keep them local unless you intentionally replace them with publishable demo assets.
+**/public/images/*
+**/images/*
+!**/public/images/.gitkeep
+!**/images/.gitkeep
+!docs/images/
+!docs/images/*.png
+!templates/replica-starter/public/images/original.png
+!examples/qingxi-replica/public/images/*.png
+
+# Generated dependency/build/tool output.
+node_modules/
+dist/
+.ace-tool/
+.playwright-mcp/
+.codex-demo-logs/
+**/node_modules/
+**/dist/
+**/.ace-tool/
+**/.playwright-mcp/
+**/.codex-demo-logs/
+*.log
+
+.DS_Store
+Thumbs.db

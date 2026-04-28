@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>晴栖复刻对比</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+        background: #171a1f;
+        color: #edf0f3;
+      }
+
+      body {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+      }
+
+      .panel {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+        padding: 22px;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        background: #20242b;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 650;
+      }
+
+      p {
+        margin: 0 0 22px;
+        color: #aeb6c1;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      label {
+        display: block;
+        margin: 18px 0 8px;
+        color: #d9dee5;
+        font-size: 13px;
+      }
+
+      input[type="range"],
+      select {
+        width: 100%;
+      }
+
+      select {
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        background: #15181d;
+        color: #edf0f3;
+      }
+
+      .value {
+        float: right;
+        color: #8dd6b0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .actions a {
+        display: block;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        color: #edf0f3;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .workspace {
+        min-width: 0;
+        height: 100vh;
+        overflow: auto;
+        padding: 32px;
+      }
+
+      .scaled {
+        width: calc(864px * var(--scale));
+        height: calc(1821px * var(--scale));
+        transform-origin: top left;
+      }
+
+      .canvas {
+        position: relative;
+        width: 864px;
+        height: 1821px;
+        overflow: hidden;
+        background:
+          linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.05) 75%),
+          linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.05) 75%);
+        background-position: 0 0, 12px 12px;
+        background-size: 24px 24px;
+        transform: scale(var(--scale));
+        transform-origin: top left;
+      }
+
+      .original,
+      .replica {
+        position: absolute;
+        inset: 0;
+        width: 864px;
+        height: 1821px;
+        border: 0;
+      }
+
+      .original {
+        opacity: var(--original-opacity);
+        background: url("public/images/original.png") center / cover no-repeat;
+      }
+
+      .replica {
+        opacity: var(--replica-opacity);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body style="--original-opacity: 1; --replica-opacity: 0.62; --scale: 0.42;">
+    <aside class="panel">
+      <h1>晴栖复刻对比</h1>
+      <p>把各阶段静态检查点叠在公开 demo 原图上，原图尺寸为 864 x 1821。</p>
+
+      <label for="stage">复刻阶段</label>
+      <select id="stage">
+        <option value="stages/01-canvas-bg.html">01 画布与状态栏</option>
+        <option value="stages/02-header.html">02 标题与顶栏</option>
+        <option value="stages/03-hero-card.html">03 主视觉卡片</option>
+        <option value="stages/04-mood-card.html">04 今日心情</option>
+        <option value="stages/05-feature-cards.html">05 功能卡片</option>
+        <option value="stages/06-bottom-nav.html" selected>06 底部导航</option>
+      </select>
+
+      <label for="original">原图透明度 <span id="original-value" class="value">100%</span></label>
+      <input id="original" type="range" min="0" max="100" value="100">
+
+      <label for="replica">复刻透明度 <span id="replica-value" class="value">62%</span></label>
+      <input id="replica" type="range" min="0" max="100" value="62">
+
+      <label for="scale">缩放 <span id="scale-value" class="value">42%</span></label>
+      <input id="scale" type="range" min="25" max="75" value="42">
+
+      <div class="actions">
+        <a href="exports/final.html">打开 final.html</a>
+        <a id="stage-link" href="stages/06-bottom-nav.html">打开当前阶段</a>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="scaled">
+        <div class="canvas">
+          <div class="original"></div>
+          <iframe id="replica-frame" class="replica" src="stages/06-bottom-nav.html" title="晴栖复刻阶段"></iframe>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const original = document.querySelector("#original");
+      const replica = document.querySelector("#replica");
+      const scale = document.querySelector("#scale");
+      const stage = document.querySelector("#stage");
+      const stageLink = document.querySelector("#stage-link");
+      const replicaFrame = document.querySelector("#replica-frame");
+      const root = document.body;
+
+      const sync = () => {
+        root.style.setProperty("--original-opacity", original.value / 100);
+        root.style.setProperty("--replica-opacity", replica.value / 100);
+        root.style.setProperty("--scale", scale.value / 100);
+        document.querySelector("#original-value").textContent = `${original.value}%`;
+        document.querySelector("#replica-value").textContent = `${replica.value}%`;
+        document.querySelector("#scale-value").textContent = `${scale.value}%`;
+        stageLink.href = stage.value;
+        if (replicaFrame.getAttribute("src") !== stage.value) {
+          replicaFrame.setAttribute("src", stage.value);
+        }
+      };
+
+      original.addEventListener("input", sync);
+      replica.addEventListener("input", sync);
+      scale.addEventListener("input", sync);
+      stage.addEventListener("change", sync);
+      sync();
+    </script>
+  </body>
+</html>

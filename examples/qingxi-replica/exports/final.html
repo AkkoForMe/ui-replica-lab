@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>晴栖复刻 final</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: start center;
+        background: #ecefeb;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      }
+
+      .screen {
+        position: relative;
+        width: 864px;
+        height: 1821px;
+        overflow: hidden;
+        color: #263c2d;
+        background:
+          radial-gradient(circle at 95px 480px, rgba(218, 229, 184, 0.34), transparent 210px),
+          radial-gradient(circle at 820px 760px, rgba(238, 222, 176, 0.22), transparent 200px),
+          linear-gradient(180deg, #fbfaf2 0%, #fcf9ef 62%, #f8f3e6 100%);
+      }
+
+      .status {
+        position: absolute;
+        left: 60px;
+        right: 45px;
+        top: 27px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #050706;
+        font-size: 32px;
+        font-weight: 650;
+      }
+
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .signal {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 25px;
+      }
+
+      .signal span {
+        width: 6px;
+        border-radius: 4px;
+        background: #050706;
+      }
+
+      .signal span:nth-child(1) { height: 9px; }
+      .signal span:nth-child(2) { height: 14px; }
+      .signal span:nth-child(3) { height: 20px; }
+      .signal span:nth-child(4) { height: 25px; }
+
+      .wifi {
+        position: relative;
+        width: 34px;
+        height: 25px;
+        overflow: hidden;
+      }
+
+      .wifi::before,
+      .wifi::after,
+      .wifi span {
+        content: "";
+        position: absolute;
+        left: 50%;
+        border: 5px solid #050706;
+        border-bottom: 0;
+        border-left-color: transparent;
+        border-right-color: transparent;
+        border-radius: 999px 999px 0 0;
+        transform: translateX(-50%);
+      }
+
+      .wifi::before { top: 1px; width: 34px; height: 22px; }
+      .wifi::after { top: 8px; width: 22px; height: 15px; }
+      .wifi span { top: 16px; width: 10px; height: 8px; }
+
+      .battery {
+        position: relative;
+        width: 48px;
+        height: 24px;
+        border: 3px solid #050706;
+        border-radius: 6px;
+      }
+
+      .battery::before {
+        content: "";
+        position: absolute;
+        inset: 3px 5px;
+        border-radius: 3px;
+        background: #050706;
+      }
+
+      .battery::after {
+        content: "";
+        position: absolute;
+        right: -7px;
+        top: 7px;
+        width: 4px;
+        height: 10px;
+        border-radius: 0 3px 3px 0;
+        background: #050706;
+      }
+
+      .brand {
+        position: absolute;
+        left: 57px;
+        top: 147px;
+        width: 185px;
+        height: 77px;
+        color: #365a42;
+        font-family: "DengXian", "Microsoft YaHei", sans-serif;
+        font-size: 68px;
+        font-weight: 650;
+        line-height: 1;
+        letter-spacing: 13.5px;
+      }
+
+      .brand::after {
+        content: "";
+        position: absolute;
+        right: 21px;
+        top: -10px;
+        width: 18px;
+        height: 32px;
+        border-radius: 18px 0;
+        background: linear-gradient(145deg, #91c561, #5d963f);
+        transform: rotate(34deg);
+      }
+
+      .greeting {
+        position: absolute;
+        left: 60px;
+        top: 250px;
+        width: 540px;
+        height: 50px;
+        color: #365a42;
+        font-family: "DengXian", "Microsoft YaHei", sans-serif;
+        font-size: 38px;
+        font-weight: 550;
+        line-height: 1.12;
+        letter-spacing: 1.75px;
+      }
+
+      .subtitle {
+        position: absolute;
+        left: 62px;
+        top: 315px;
+        width: 610px;
+        height: 42px;
+        color: rgba(42, 62, 50, 0.68);
+        font-family: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-size: 26px;
+        line-height: 1.1;
+        letter-spacing: 2.25px;
+      }
+
+      .top-action {
+        position: absolute;
+        top: 129px;
+        width: 88px;
+        height: 88px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(72, 91, 63, 0.12);
+        border-radius: 50%;
+        color: #315c3f;
+        background: rgba(255, 255, 247, 0.82);
+        box-shadow: 0 14px 28px rgba(89, 87, 62, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      .top-action svg {
+        width: 48px;
+        height: 48px;
+      }
+
+      .search { left: 628px; }
+      .calendar { left: 742px; }
+
+      .hero {
+        position: absolute;
+        left: 32px;
+        top: 394px;
+        width: 799px;
+        height: 542px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: 38px;
+        background:
+          radial-gradient(circle at 168px 178px, rgba(255, 255, 255, 0.92), transparent 180px),
+          radial-gradient(circle at 690px 160px, rgba(184, 211, 124, 0.35), transparent 210px),
+          linear-gradient(112deg, rgba(255, 253, 236, 0.94), rgba(229, 239, 195, 0.72) 58%, rgba(215, 225, 181, 0.74));
+        box-shadow: 0 14px 32px rgba(113, 124, 80, 0.08);
+      }
+
+      .hero-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero .plant,
+      .hero .buddy,
+      .hero .smile,
+      .hero .heart {
+        display: none;
+      }
+
+      .hero h1 {
+        position: absolute;
+        z-index: 2;
+        left: 66px;
+        top: 167px;
+        width: 268px;
+        height: 67px;
+        margin: 0;
+        color: #244b35;
+        font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-size: 53px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 11px;
+      }
+
+      .hero p {
+        position: absolute;
+        z-index: 2;
+        left: 65px;
+        top: 247px;
+        width: 340px;
+        height: 88px;
+        margin: 0;
+        color: rgba(35, 59, 45, 0.86);
+        font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-size: 28px;
+        font-weight: 350;
+        line-height: 1.62;
+        letter-spacing: 2.5px;
+      }
+
+      .buddy {
+        position: absolute;
+        left: 395px;
+        top: 145px;
+        width: 220px;
+        height: 288px;
+        border-radius: 52% 52% 44% 44%;
+        background:
+          radial-gradient(circle at 68px 112px, #eebf95 0 9px, transparent 18px),
+          radial-gradient(circle at 150px 112px, #eebf95 0 9px, transparent 18px),
+          linear-gradient(160deg, #fffdf0 0%, #f8efd4 100%);
+        box-shadow: inset -18px -24px 40px rgba(221, 188, 126, 0.2), 0 18px 35px rgba(101, 112, 68, 0.12);
+      }
+
+      .buddy::before,
+      .buddy::after {
+        content: "";
+        position: absolute;
+        top: 102px;
+        width: 12px;
+        height: 18px;
+        border-radius: 50%;
+        background: #5d4b34;
+      }
+
+      .buddy::before { left: 76px; }
+      .buddy::after { right: 76px; }
+
+      .smile {
+        position: absolute;
+        left: 496px;
+        top: 273px;
+        width: 25px;
+        height: 14px;
+        border-bottom: 3px solid #5d4b34;
+        border-radius: 0 0 24px 24px;
+      }
+
+      .heart {
+        position: absolute;
+        left: 456px;
+        top: 315px;
+        width: 98px;
+        height: 92px;
+        background: #aac75a;
+        transform: rotate(-45deg);
+        border-radius: 0 0 18px 0;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 98px;
+        height: 98px;
+        border-radius: 50%;
+        background: #aac75a;
+      }
+
+      .heart::before { top: -49px; left: 0; }
+      .heart::after { top: 0; left: 49px; }
+
+      .plant {
+        position: absolute;
+        right: 42px;
+        top: 28px;
+        width: 150px;
+        height: 340px;
+      }
+
+      .plant::before {
+        content: "";
+        position: absolute;
+        left: 86px;
+        top: 42px;
+        width: 8px;
+        height: 250px;
+        border-radius: 8px;
+        background: linear-gradient(#91ab54, #5f7c37);
+      }
+
+      .leaf {
+        position: absolute;
+        border-radius: 70% 0;
+        background: linear-gradient(145deg, #abc878, #6e9645);
+      }
+
+      .leaf.a { left: 16px; top: 68px; width: 100px; height: 54px; transform: rotate(-28deg); }
+      .leaf.b { left: 62px; top: 8px; width: 112px; height: 58px; transform: rotate(-10deg); }
+      .leaf.c { left: 24px; top: 160px; width: 120px; height: 62px; transform: rotate(-30deg); }
+
+      .mood {
+        position: absolute;
+        left: 32px;
+        top: 973px;
+        width: 800px;
+        height: 293px;
+        border: 1px solid rgba(225, 214, 187, 0.72);
+        border-radius: 38px;
+        background: rgba(255, 255, 251, 0.94);
+        box-shadow: 0 14px 28px rgba(117, 107, 78, 0.08);
+      }
+
+      .mood h2 {
+        position: absolute;
+        left: 47px;
+        top: 32px;
+        width: 190px;
+        height: 48px;
+        margin: 0;
+        color: #244b35;
+        font-size: 36px;
+        font-weight: 580;
+        line-height: 1;
+        letter-spacing: 2px;
+      }
+
+      .mood-list {
+        position: absolute;
+        left: 42px;
+        top: 103px;
+        display: flex;
+        gap: 34px;
+      }
+
+      .mood-item {
+        width: 116px;
+        height: 150px;
+        display: grid;
+        grid-template-rows: 106px 36px;
+        align-items: center;
+        justify-items: center;
+        color: #263a2b;
+      }
+
+      .mood-item.tone-happy {
+        height: 130px;
+      }
+
+      .mood-art {
+        display: block;
+        width: 116px;
+        height: 103px;
+        object-fit: contain;
+        user-select: none;
+      }
+
+      .mood-orb {
+        display: grid;
+        place-items: center;
+        width: 103px;
+        height: 103px;
+        border: 2px solid rgba(238, 206, 135, 0.55);
+        border-radius: 50%;
+        background: rgba(255, 252, 242, 0.85);
+        box-shadow: 0 8px 16px rgba(94, 92, 68, 0.08), inset 0 0 0 6px rgba(255, 255, 255, 0.75);
+      }
+
+      .mood-face {
+        position: relative;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #f8bd3a;
+      }
+
+      .mood-eyes::before,
+      .mood-eyes::after {
+        content: "";
+        position: absolute;
+        top: 22px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4a422f;
+      }
+
+      .mood-eyes::before { left: 16px; }
+      .mood-eyes::after { right: 16px; }
+
+      .mood-mouth {
+        position: absolute;
+        left: 21px;
+        top: 34px;
+        width: 18px;
+        height: 10px;
+        border-bottom: 3px solid #4a422f;
+        border-radius: 0 0 18px 18px;
+      }
+
+      .tone-calm .mood-orb { border-color: rgba(174, 193, 123, 0.55); }
+      .tone-calm .mood-face { background: #a7c870; }
+
+      .tone-calm .mood-eyes::before,
+      .tone-calm .mood-eyes::after {
+        width: 13px;
+        height: 8px;
+        border-bottom: 3px solid #455236;
+        border-radius: 0 0 14px 14px;
+        background: transparent;
+      }
+
+      .tone-calm .mood-mouth {
+        width: 20px;
+        border-bottom-color: #455236;
+      }
+
+      .tone-tired .mood-orb { border-color: rgba(244, 184, 112, 0.55); }
+      .tone-tired .mood-face { background: #f09c43; }
+
+      .tone-tired .mood-mouth {
+        top: 38px;
+        border-top: 3px solid #573a24;
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+      }
+
+      .tone-down .mood-orb { border-color: rgba(169, 196, 219, 0.55); }
+      .tone-down .mood-face { background: #8cb9d5; }
+
+      .tone-down .mood-mouth,
+      .tone-anxious .mood-mouth {
+        top: 38px;
+        border-top: 3px solid #334859;
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+      }
+
+      .tone-anxious .mood-orb { border-color: rgba(186, 167, 214, 0.55); }
+      .tone-anxious .mood-face { background: #a891d4; }
+
+      .tone-anxious .mood-eyes::before,
+      .tone-anxious .mood-eyes::after {
+        transform: rotate(20deg);
+      }
+
+      .mood-label {
+        color: #273b2e;
+        font-size: 28px;
+        font-weight: 460;
+        letter-spacing: 1px;
+      }
+
+      .features {
+        position: absolute;
+        left: 37px;
+        top: 1296px;
+        display: flex;
+        gap: 26px;
+      }
+
+      .feature {
+        position: relative;
+        width: 248px;
+        height: 350px;
+        border: 1px solid rgba(199, 218, 173, 0.72);
+        border-radius: 30px;
+        background: linear-gradient(150deg, rgba(251, 255, 239, 0.92), rgba(245, 252, 231, 0.8));
+        box-shadow: 0 11px 22px rgba(104, 102, 73, 0.06);
+      }
+
+      .feature:nth-child(2) {
+        border-color: rgba(232, 199, 143, 0.66);
+        background: linear-gradient(150deg, rgba(255, 253, 242, 0.95), rgba(255, 245, 222, 0.78));
+      }
+
+      .feature:nth-child(3) {
+        border-color: rgba(231, 211, 137, 0.72);
+        background: linear-gradient(150deg, rgba(255, 253, 235, 0.95), rgba(255, 249, 218, 0.78));
+      }
+
+      .feature h3 {
+        position: relative;
+        z-index: 2;
+        margin: 32px 0 0 31px;
+        font-size: 32px;
+        font-weight: 560;
+        letter-spacing: 1px;
+      }
+
+      .feature p {
+        position: relative;
+        z-index: 2;
+        margin: 24px 0 0 31px;
+        color: rgba(52, 67, 56, 0.72);
+        font-size: 23px;
+        line-height: 1.42;
+        letter-spacing: 1px;
+      }
+
+      .feature-art {
+        position: absolute;
+        z-index: 1;
+      }
+
+      .feature-art.journal { left: 36px; top: 154px; width: 160px; height: 150px; }
+      .feature-art.sleep { left: 31px; top: 144px; width: 180px; height: 170px; }
+      .feature-art.quote { left: 64px; top: 144px; width: 150px; height: 168px; }
+
+      .journal-art,
+      .sleep-art,
+      .quote-art {
+        position: absolute;
+        inset: 0;
+      }
+
+      .book {
+        position: absolute;
+        left: 18px;
+        top: 42px;
+        width: 115px;
+        height: 88px;
+        border-radius: 11px;
+        background: linear-gradient(145deg, #a8c66d, #7fa34e);
+        transform: rotate(-11deg);
+        box-shadow: 0 10px 16px rgba(72, 91, 45, 0.18);
+      }
+
+      .book::before {
+        content: "";
+        position: absolute;
+        left: 50px;
+        top: 29px;
+        width: 30px;
+        height: 23px;
+        border-radius: 23px 0;
+        background: #f0f4d0;
+      }
+
+      .pen {
+        position: absolute;
+        right: 15px;
+        top: 30px;
+        width: 17px;
+        height: 116px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #314734 0 50%, #d4ae45 50% 100%);
+        transform: rotate(12deg);
+      }
+
+      .leaflet {
+        position: absolute;
+        left: 0;
+        bottom: 5px;
+        width: 58px;
+        height: 70px;
+      }
+
+      .leaflet::before,
+      .leaflet::after {
+        content: "";
+        position: absolute;
+        border-radius: 30px 0;
+        background: #9abe61;
+      }
+
+      .leaflet::before {
+        left: 8px;
+        top: 28px;
+        width: 20px;
+        height: 45px;
+        transform: rotate(-43deg);
+      }
+
+      .leaflet::after {
+        left: 30px;
+        top: 15px;
+        width: 22px;
+        height: 49px;
+        transform: rotate(33deg);
+      }
+
+      .moon {
+        position: absolute;
+        right: 18px;
+        top: 14px;
+        width: 118px;
+        height: 142px;
+        border-radius: 50%;
+        background: #ffc85a;
+        box-shadow: inset -18px -18px 22px rgba(199, 127, 25, 0.1);
+      }
+
+      .moon::after {
+        content: "";
+        position: absolute;
+        left: 42px;
+        top: -12px;
+        width: 98px;
+        height: 142px;
+        border-radius: 50%;
+        background: #fff8e6;
+      }
+
+      .cloud {
+        position: absolute;
+        left: 12px;
+        bottom: 18px;
+        width: 98px;
+        height: 42px;
+        border-radius: 40px;
+        background: #dfece3;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        bottom: 18px;
+        border-radius: 50%;
+        background: #dfece3;
+      }
+
+      .cloud::before { left: 18px; width: 45px; height: 45px; }
+      .cloud::after { left: 52px; width: 34px; height: 34px; }
+
+      .star {
+        position: absolute;
+        width: 21px;
+        height: 21px;
+        background: #ffd86c;
+        clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0 50%, 39% 35%);
+      }
+
+      .star-one { left: 13px; top: 76px; }
+      .star-two { right: 4px; top: 45px; }
+
+      .vase {
+        position: absolute;
+        right: 19px;
+        bottom: 8px;
+        width: 70px;
+        height: 88px;
+        border-radius: 22px 22px 16px 16px;
+        background: linear-gradient(160deg, #e5ead7, #c8d0b6);
+      }
+
+      .vase::before {
+        content: "";
+        position: absolute;
+        left: 30px;
+        top: -70px;
+        width: 5px;
+        height: 80px;
+        background: #7a9a43;
+        transform: rotate(-8deg);
+      }
+
+      .flower {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #d99427 0 8px, transparent 9px),
+          radial-gradient(circle at 50% 8px, #ffd45f 0 10px, transparent 11px),
+          radial-gradient(circle at 50% 40px, #ffd45f 0 10px, transparent 11px),
+          radial-gradient(circle at 8px 50%, #ffd45f 0 10px, transparent 11px),
+          radial-gradient(circle at 40px 50%, #ffd45f 0 10px, transparent 11px);
+      }
+
+      .flower-one { right: 35px; top: 2px; }
+
+      .flower-two {
+        right: 83px;
+        top: 48px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .quote-card-small {
+        position: absolute;
+        left: 0;
+        bottom: 9px;
+        width: 66px;
+        height: 82px;
+        border-radius: 8px;
+        background: #f7ecd6;
+        box-shadow: 0 8px 14px rgba(89, 70, 46, 0.12);
+      }
+
+      .quote-card-small::before {
+        content: "";
+        position: absolute;
+        left: 23px;
+        top: 30px;
+        width: 22px;
+        height: 22px;
+        background: #9fbd65;
+        transform: rotate(-45deg);
+      }
+
+      .quote-card-small::after {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 24px;
+        width: 34px;
+        height: 24px;
+        border-radius: 50%;
+        background: #9fbd65;
+      }
+
+      .nav {
+        position: absolute;
+        left: 0;
+        bottom: 27px;
+        width: 864px;
+        height: 122px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 38px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 -10px 30px rgba(91, 84, 60, 0.1);
+      }
+
+      .nav-item {
+        width: 80px;
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        color: #8b8d8f;
+        font-size: 20px;
+      }
+
+      .nav-item.active {
+        color: #2d7441;
+      }
+
+      .nav-item svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .center {
+        position: absolute;
+        left: 356px;
+        bottom: 32px;
+        width: 152px;
+        height: 152px;
+        display: grid;
+        place-items: center;
+        border: 14px solid rgba(255, 255, 255, 0.94);
+        border-radius: 50%;
+        background: linear-gradient(145deg, #b3cf77, #7fb44b);
+        box-shadow: 0 12px 24px rgba(101, 104, 62, 0.15);
+      }
+
+      .center::before,
+      .center::after {
+        content: "";
+        position: absolute;
+        border-radius: 38px 0;
+        background: white;
+      }
+
+      .center::before {
+        right: 47px;
+        top: 38px;
+        width: 31px;
+        height: 51px;
+        transform: rotate(42deg);
+      }
+
+      .center::after {
+        left: 43px;
+        top: 53px;
+        width: 31px;
+        height: 43px;
+        transform: rotate(-38deg);
+      }
+
+      .home-indicator {
+        position: absolute;
+        left: 286px;
+        bottom: 15px;
+        width: 292px;
+        height: 7px;
+        border-radius: 999px;
+        background: #050706;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" aria-label="晴栖复刻结果">
+      <div class="status">
+        <span>9:41</span>
+        <div class="status-icons">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"><span></span></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="brand">晴栖</div>
+      <div class="greeting">早上好，愿你今天轻一点</div>
+      <div class="subtitle">每一次记录，都是靠近自己的开始</div>
+
+      <div class="top-action search">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="3.2"></circle>
+          <path d="M31 31 40 40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="top-action calendar">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="11" y="13" width="26" height="27" rx="4" stroke="currentColor" stroke-width="3"></rect>
+          <path d="M17 8v9M31 8v9M12 22h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <section class="hero">
+        <img class="hero-art" src="../public/images/hero-card-art.png" alt="">
+        <h1>我是小栖</h1>
+        <p>我会安静陪你，<br>听见今天的心情</p>
+        <div class="plant"><span class="leaf a"></span><span class="leaf b"></span><span class="leaf c"></span></div>
+        <div class="buddy"></div>
+        <div class="smile"></div>
+        <div class="heart"></div>
+      </section>
+
+      <section class="mood">
+        <h2>今日心情</h2>
+        <div class="mood-list">
+          <div class="mood-item tone-happy"><img class="mood-art" src="../public/images/mood-happy.png" alt=""><span class="mood-label">开心</span></div>
+          <div class="mood-item tone-calm"><img class="mood-art" src="../public/images/mood-calm.png" alt=""><span class="mood-label">平静</span></div>
+          <div class="mood-item tone-tired"><img class="mood-art" src="../public/images/mood-tired.png" alt=""><span class="mood-label">疲惫</span></div>
+          <div class="mood-item tone-down"><img class="mood-art" src="../public/images/mood-down.png" alt=""><span class="mood-label">低落</span></div>
+          <div class="mood-item tone-anxious"><img class="mood-art" src="../public/images/mood-anxious.png" alt=""><span class="mood-label">焦虑</span></div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article class="feature">
+          <h3>心情日记</h3>
+          <p>记录心情，<br>留住感受</p>
+          <div class="feature-art journal"><span class="journal-art"><span class="book"></span><span class="pen"></span><span class="leaflet"></span></span></div>
+        </article>
+        <article class="feature">
+          <h3 style="color:#c66a19">睡前陪伴</h3>
+          <p>温柔陪伴你，<br>安心入睡</p>
+          <div class="feature-art sleep"><span class="sleep-art"><span class="moon"></span><span class="cloud"></span><span class="star star-one"></span><span class="star star-two"></span></span></div>
+        </article>
+        <article class="feature">
+          <h3 style="color:#a96e12">暖心语录</h3>
+          <p>一句话温暖你<br>的每一天</p>
+          <div class="feature-art quote"><span class="quote-art"><span class="vase"></span><span class="flower flower-one"></span><span class="flower flower-two"></span><span class="quote-card-small"></span></span></div>
+        </article>
+      </section>
+
+      <nav class="nav" aria-label="底部导航">
+        <div class="nav-item active">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M9 23.5 24 10l15 13.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 22v17h20V22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          首页
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 39S9 30 9 18.5C9 12.8 13.1 9 18.2 9c2.8 0 4.9 1.2 5.8 3 .9-1.8 3-3 5.8-3C34.9 9 39 12.8 39 18.5 39 30 24 39 24 39Z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"></path></svg>
+          心情
+        </div>
+        <div style="width:80px"></div>
+        <div class="nav-item">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M12 15c0-4 3-7 7-7h10c4 0 7 3 7 7v8c0 4-3 7-7 7h-7l-8 8v-9c-1.3-1.2-2-3-2-5v-9Z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"></path><path d="M20 20h8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"></path></svg>
+          倾诉
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="7" stroke="currentColor" stroke-width="3.2"></circle><path d="M10 40c2-8 7-12 14-12s12 4 14 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"></path></svg>
+          我的
+        </div>
+      </nav>
+      <div class="center"></div>
+      <div class="home-indicator"></div>
+    </main>
+  </body>
+</html>

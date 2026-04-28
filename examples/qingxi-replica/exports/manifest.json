@@ -1,0 +1,69 @@
+{
+  "schema": "ui-replica-lab.final.v1",
+  "projectName": "qingxi-replica",
+  "canvas": {
+    "width": 864,
+    "height": 1821
+  },
+  "finalStage": 6,
+  "finalStageLabel": "06 底部导航",
+  "finalFile": "exports/final.html",
+  "latestStageFile": "stages/06-bottom-nav.html",
+  "stageFiles": [
+    "stages/01-canvas-bg.html",
+    "stages/02-header.html",
+    "stages/03-hero-card.html",
+    "stages/04-mood-card.html",
+    "stages/05-feature-cards.html",
+    "stages/06-bottom-nav.html"
+  ],
+  "workbenchUrl": "http://127.0.0.1:5173/",
+  "compareFile": "compare.html",
+  "processFile": "PROCESS.md",
+  "editableDefaults": "src/data/elements.js",
+  "workbenchRole": "select layers, tune values, export JSON for AI handoff",
+  "assets": [
+    {
+      "file": "public/images/original.png",
+      "role": "source screenshot"
+    },
+    {
+      "file": "public/images/hero-card-art.png",
+      "stage": 3,
+      "role": "extracted/generated main hero card illustration without editable text"
+    },
+    {
+      "file": "public/images/mood-happy.png",
+      "stage": 4,
+      "role": "extracted mood icon for 开心"
+    },
+    {
+      "file": "public/images/mood-calm.png",
+      "stage": 4,
+      "role": "extracted mood icon for 平静"
+    },
+    {
+      "file": "public/images/mood-tired.png",
+      "stage": 4,
+      "role": "extracted mood icon for 疲惫"
+    },
+    {
+      "file": "public/images/mood-down.png",
+      "stage": 4,
+      "role": "extracted mood icon for 低落"
+    },
+    {
+      "file": "public/images/mood-anxious.png",
+      "stage": 4,
+      "role": "extracted mood icon for 焦虑"
+    }
+  ],
+  "sourceImage": "public/images/original.png",
+  "assetDirectory": "public/images",
+  "notes": [
+    "This is the public demo source for ui-replica-lab.",
+    "PROCESS.md records the visible reconstruction trail.",
+    "src/data/elements.js contains editable layer defaults.",
+    "The reference image is generated and fictional."
+  ]
+}

@@ -1,0 +1,300 @@
+:root {
+  --canvas-width: 390px;
+  --canvas-height: 844px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #171a1f;
+  color: #edf0f3;
+  font-family: var(--font-ui);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.control-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  padding: 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: #20242b;
+}
+
+.panel-header h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.panel-header p,
+.stage-note {
+  margin: 0;
+  color: #aeb6c1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+code {
+  color: #cfe8d8;
+}
+
+.panel-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-section h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.stage-buttons {
+  display: grid;
+  gap: 8px;
+}
+
+.stage-buttons button,
+.section-title-row button,
+.button-row button {
+  min-height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #15181d;
+  cursor: pointer;
+}
+
+.stage-buttons button {
+  padding: 0 12px;
+  text-align: left;
+}
+
+.stage-buttons button.active {
+  border-color: rgba(140, 214, 176, 0.65);
+  background: rgba(93, 154, 116, 0.25);
+  color: #bde7c9;
+}
+
+.stage-note {
+  margin-top: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+  color: #d9dee5;
+  font-size: 13px;
+}
+
+.field span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field b {
+  color: #9fd6b6;
+  font-weight: 600;
+}
+
+.field input[type="range"],
+.field input[type="text"],
+.field input[type="number"],
+.field select,
+.field textarea,
+.layer-select,
+.json-output {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: #15181d;
+  color: #edf0f3;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field select,
+.layer-select {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.field textarea,
+.json-output {
+  padding: 10px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #d9dee5;
+  font-size: 13px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field.compact {
+  margin-top: 0;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title-row h2 {
+  margin: 0;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.section-title-row button,
+.button-row button {
+  padding: 0 10px;
+  color: #dce5ea;
+  font-size: 12px;
+}
+
+.copy-status {
+  margin: 8px 0 0;
+  color: #9fd6b6;
+  font-size: 12px;
+}
+
+.json-output {
+  min-height: 190px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+}
+
+.workspace {
+  min-width: 0;
+  height: 100vh;
+  overflow: auto;
+  padding: 32px;
+}
+
+.stage-shell {
+  transform-origin: top left;
+}
+
+.comparison-stage {
+  position: relative;
+  width: var(--canvas-width);
+  height: var(--canvas-height);
+  overflow: hidden;
+  transform-origin: top left;
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+}
+
+.original-layer,
+.replica-layer {
+  position: absolute;
+  inset: 0;
+  width: var(--canvas-width);
+  height: var(--canvas-height);
+}
+
+.original-layer {
+  background: url("/images/original.png") center / contain no-repeat;
+}
+
+.replica-layer {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.editable-element {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.editable-element.selected {
+  outline: 2px dashed rgba(45, 116, 65, 0.75);
+  outline-offset: 3px;
+}
+
+.element-text {
+  white-space: pre-line;
+  overflow: visible;
+}
+
+.element-box {
+  background: rgba(125, 190, 145, 0.2);
+  border: 1px solid rgba(45, 116, 65, 0.35);
+}
+
+.element-image {
+  overflow: hidden;
+}
+
+.element-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.empty-canvas-note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  color: rgba(30, 36, 42, 0.45);
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+}
